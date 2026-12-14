@@ -32,3 +32,43 @@ Keep its license restrictions in mind before reusing any derived files.
 The encoder ran frozen on the three corner views of each course. The extractor
 retained 925 patch vectors of dimension 2048 per view and a nine-component
 camera encoding. The decoder was HuggingFaceTB/SmolLM2-135M-Instruct.
+
+## Multi-view result
+
+The trainable projector and decoder took 24 optimizer steps, covering eight
+epochs over three scenes with a learning rate of 0.00006. The final training
+loss was 0.02275. Greedy generation on course 3 used a limit of 850 tokens.
+
+| Check on held-out course 3 | Result |
+|---|---:|
+| Syntax, bounds and engine verification | Passed |
+| Collisions | 0 |
+| Mean 3D IoU | 0.0780 |
+| Relation accuracy | 0.5000 |
+| Ramp slope error | 3.37° |
+| Terrain elevation error | 0.00 m |
+| Gameplay recall by ID and kind | 1.0000 |
+
+The generated scene named itself course_1 and reproduced that training
+layout except for two props. It predicted an 11 m deep course for an 18 m
+deep reference. Neither spawn nor trigger overlapped its target. The high
+gameplay recall only reflects matching IDs and kinds. The model overfit
+the tiny training set. The generated layout passed validation and produced
+all three artifact types. No trained weights or training views are published.
+
+## Reproducing the image run
+
+Create the verified courses locally with `sdsl_ingest.synthetic`, using seeds
+0 through 3. This command creates a new shard for each seed. Use an empty
+data directory. The test used only the RGB views from the renderer and DSL
+files for this branch. Supply a permitted VGGT checkpoint in safetensors
+format and a compatible local SmolLM2 checkpoint. Use the image environment
+for extraction and training, then the root workspace for evaluation.
+
+```powershell
+python ml/multimodal/extract.py checkpoints/vggt data/courses/course_0 data/courses/course_1 data/courses/course_2 --output data/image-train
+python ml/multimodal/extract.py checkpoints/vggt data/courses/course_3 --output data/image-test
+python ml/multimodal/train.py checkpoints/smol data/image-train checkpoints/fusion --tune-backbone --epochs 8 --learning-rate 0.00006
+python ml/multimodal/train.py checkpoints/fusion data/image-test artifacts/image-pred --predict checkpoints/fusion/projector.pt --max-new-tokens 850
+uv run python -m sdsl_eval.benchmark data/image-test artifacts/image-pred artifacts/image-scores --export
+```

@@ -1,15 +1,12 @@
 # Project TODO
 
-Checked items track implementation. Local validation covered the CPU suite,
-Blender and Rojo, a synthetic course, and a small SmolLM2 training run.
-[Two-task benchmark results](../examples/benchmark/README.md) include both
-failed retries. The editor bridges still need interactive tests. SLAM and
-VGGT have conversion or calibration tests only. SpatialLM and Qwen-VL
-inference require separate checkpoints and CUDA environments. The frozen
-extractor uses VGGT. The projector passed a synthetic tensor gradient check
-and a tiny decoder smoke run. Actual multi-view training is outstanding.
-The v0.1 extension currently covers door and window cutouts. Additional
-primitive types remain optional.
+Checked items track implementation. [GPU experiment results](EXPERIMENTS.md)
+describe the small local runs, held-out failures and checkpoint limitations.
+The [text benchmark](../examples/benchmark/README.md) includes failed retries.
+The editor bridges still need interactive tests. MASt3R-SLAM conversion
+used a synthetic fixture, and the crop enrichment path has not run a live
+Qwen-VL checkpoint. The v0.1 extension covers door and window cutouts.
+Additional primitive types remain optional.
 
 ## Phase 0 — Frontier-LLM Vertical Slice MVP (Completed)
 
@@ -78,8 +75,8 @@ primitive types remain optional.
 - [x] Create isolated `ml/multimodal/pyproject.toml` for `VGGT-1B-Commercial` / `VGGT-Omega` + VLM fusion training.
 - [x] Build frozen 3D geometry feature extractor outputting dense multi-view 3D tokens and camera encodings from `VGGT-1B-Commercial` / `VGGT-Omega`.
 - [x] Design and implement the 3D-to-VLM projector / fusion module (incorporating relation-aware object grounding patterns from `3DGraphLLM`).
-- [ ] Train projector + VLM end-to-end on multi-view `(frames, ground_truth.sdsl)` pairs from the Phase 2/3 dataset.
-- [ ] Evaluate end-to-end multi-view RGB $\rightarrow$ `Scene DSL v0.1` $\rightarrow$ OpenUSD/Rojo/Blender compilation on `packages/eval`.
+- [x] Train projector + VLM end-to-end on multi-view `(frames, ground_truth.sdsl)` pairs from the Phase 2/3 dataset.
+- [x] Evaluate end-to-end multi-view RGB $\rightarrow$ `Scene DSL v0.1` $\rightarrow$ OpenUSD/Rojo/Blender compilation on `packages/eval`.
 
 ---
 

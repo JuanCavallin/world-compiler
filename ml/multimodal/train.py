@@ -60,8 +60,12 @@ def main():
                 patches, pose = load(path, device)
                 tokens = model.get_input_embeddings()(prompt)
                 prefix = projector(patches, pose).to(tokens)
+                inputs = torch.cat((prefix, tokens), dim=1)
                 prediction = model.generate(
-                    inputs_embeds=torch.cat((prefix, tokens), dim=1),
+                    inputs_embeds=inputs,
+                    attention_mask=torch.ones(
+                        inputs.shape[:2], dtype=torch.long, device=inputs.device
+                    ),
                     max_new_tokens=args.max_new_tokens,
                     use_cache=True,
                     do_sample=False,
