@@ -76,3 +76,8 @@ uv run ruff format --check .
 # Build all workspace distributions
 uv build --all-packages
 ```
+
+## Roadmap & TODO
+
+- [docs/PLAN.md](docs/PLAN.md) — Full architecture roadmap across Phases 0–4.
+- [docs/TODO.md](docs/TODO.md) — Actionable milestone checklist and backlog.
