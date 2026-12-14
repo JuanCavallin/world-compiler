@@ -10,7 +10,7 @@
 - [x] Implement `sdsl_eval` exact 3D OBB IoU (`obb_iou`), relation accuracy, collision count, and `_semantic_differences`.
 - [x] Implement `sdsl` CLI (`validate`, `compile`, `verify`, `render`) and `sdsl-mcp` stdio server (`validate_dsl`, `compile_dsl`, `render_canonical_views`, `render_view`, `get_zone_dsl`).
 - [x] Verify full test suite (`83 passed`), `ruff check` / `ruff format --check`, `sdsl verify examples/cyberpunk_alley_01.sdsl`, and `uv build --all-packages --offline`.
-- [ ] Optional Phase 0 polish: add a GitHub Actions workflow running Tier 1 CPU tests (`pytest -m "not blender"`), `ruff`, and wheel builds on every push.
+- [x] Optional Phase 0 polish: add a GitHub Actions workflow running Tier 1 CPU tests (`pytest -m "not blender"`), `ruff`, and wheel builds on every push.
 - [ ] Optional Phase 0 polish: record an example end-to-end MCP authoring transcript (natural-language prompt $\rightarrow$ 2–3 `validate_dsl` + `render_canonical_views` iterations $\rightarrow$ verified `.usda` + `.model.json`) in `examples/`.
 
 ---
