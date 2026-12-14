@@ -113,3 +113,9 @@ def render_view(
         raise ValueError("Camera position and look_at must differ")
     args = ["--pos", *map(str, pos), "--look-at", *map(str, look_at)]
     return _render(scene, output_dir, ["probe"], mode, *args)[0]
+
+
+def render_canonical_depth(scene: SceneIR, output_dir: Path) -> list[Path]:
+    """Render normalized linear Z using the same six camera transforms as RGB."""
+    names = ["top", "front", "side", "corner_1", "corner_2", "corner_3"]
+    return _render(scene, output_dir, names, "depth")

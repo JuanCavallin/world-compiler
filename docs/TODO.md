@@ -42,8 +42,8 @@
 
 ## Phase 2 — 3D-Only Specialist Model (`ml/3d-encoder/`)
 
-- [ ] Build procedural game-world generator (multi-tier terrain, ramps, walls, props, `spawn`, `trigger`, `zone`, `rel`) gated by `parse_dsl` + `find_collisions`.
-- [ ] Build synthetic dataset export pipeline producing `(point_cloud.ply, multi_view_rgb, canonical_renders, ground_truth.sdsl)` shards (stored outside Git).
+- [x] Build procedural game-world generator (multi-tier terrain, ramps, walls, props, `spawn`, `trigger`, `zone`, `rel`) gated by `parse_dsl` + `find_collisions`.
+- [x] Build synthetic dataset export pipeline producing `(point_cloud.ply, multi_view_rgb, canonical_renders, ground_truth.sdsl)` shards (stored outside Git).
 - [x] Extend `packages/eval` with terrain/ramp slope & elevation accuracy and gameplay-volume recall metrics.
 - [ ] Adapt `SpatialLM1.1-Qwen-0.5B` fine-tuning (`refs/SpatialLM/FINETUNE.md` ShareGPT format + Z-up yaw augmentation + LoRA/full-FT configs) to the `Scene DSL v0.1` schema.
 - [ ] Train and benchmark specialist model on `packages/eval`; wire checkpoint inference into the Phase 1 video-to-3D pipeline.

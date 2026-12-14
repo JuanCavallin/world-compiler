@@ -2,7 +2,7 @@
 name = "sdsl-ingest"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
-dependencies = ["sdsl-core", "sdsl-compilers", "numpy>=2", "usd-core>=25.5"]
+dependencies = ["sdsl-core", "sdsl-eval", "sdsl-compilers", "numpy>=2", "usd-core>=25.5"]
 
 [build-system]
 requires = ["hatchling"]

@@ -116,3 +116,12 @@ in degrees. A null error means there were no matching samples.
 For aligned reference and candidate PNGs, call
 `sdsl_eval.perceptual.render_ssim(reference, candidate)`. The optional
 `sdsl-eval[images]` dependencies are included in the development workspace.
+
+## Synthetic obstacle courses
+
+`uv run python -m sdsl_ingest.synthetic data/courses --start 0 --count 1`
+creates a new directory per seed after validation and both engine round trips.
+Each contains ground truth, 32,768 metric XYZ samples weighted by surface area,
+six RGB views, six marked views and six normalized depth PNGs. The generator
+samples full solid surfaces including occluded faces and omits gameplay markers.
+It leaves existing shards untouched.

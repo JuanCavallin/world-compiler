@@ -740,6 +740,7 @@ dependencies = [
     { name = "numpy" },
     { name = "sdsl-compilers" },
     { name = "sdsl-core" },
+    { name = "sdsl-eval" },
     { name = "usd-core" },
 ]
 
@@ -748,6 +749,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2" },
     { name = "sdsl-compilers", editable = "packages/compilers" },
     { name = "sdsl-core", editable = "packages/dsl-core" },
+    { name = "sdsl-eval", editable = "packages/eval" },
     { name = "usd-core", specifier = ">=25.5" },
 ]
 
