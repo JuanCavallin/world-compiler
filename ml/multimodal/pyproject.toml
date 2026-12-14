@@ -2,7 +2,7 @@
 name = "sdsl-multimodal"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
-dependencies = ["torch>=2.6", "transformers>=4.49,<5", "numpy>=1.26", "torchvision", "einops", "huggingface-hub", "safetensors"]
+dependencies = ["torch>=2.6", "transformers>=4.49,<5", "numpy>=1.26", "torchvision", "einops", "huggingface-hub", "safetensors","accelerate>=1","pillow"]
 
 [tool.uv]
 package = false
