@@ -713,11 +713,24 @@ name = "sdsl-eval"
 version = "0.1.0"
 source = { editable = "packages/eval" }
 dependencies = [
+    { name = "sdsl-compilers" },
     { name = "sdsl-core" },
 ]
 
+[package.optional-dependencies]
+images = [
+    { name = "numpy" },
+    { name = "pillow" },
+]
+
 [package.metadata]
-requires-dist = [{ name = "sdsl-core", editable = "packages/dsl-core" }]
+requires-dist = [
+    { name = "numpy", marker = "extra == 'images'", specifier = ">=2" },
+    { name = "pillow", marker = "extra == 'images'", specifier = ">=11" },
+    { name = "sdsl-compilers", editable = "packages/compilers" },
+    { name = "sdsl-core", editable = "packages/dsl-core" },
+]
+provides-extras = ["images"]
 
 [[package]]
 name = "sdsl-ingest"

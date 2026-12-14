@@ -103,3 +103,16 @@ squares, arbitrary pitch or roll, non-box parts and offset slabs. Roblox tags
 are normalized to identifiers. The XML reader handles string attributes up to
 the first unsupported attribute type. Check the generated draft before use.
 Collisions produce a nonzero exit status and leave the draft available for edits.
+
+## Comparing predictions
+
+Run `uv run python -m sdsl_eval.benchmark data/truth data/predictions artifacts/report`.
+The directories must use matching relative paths. Each reference must be valid.
+Missing, invalid and failed round trips appear as failures in `scores.json` and
+`scores.md` and cause a nonzero exit. Recall uses ID and kind. Elevation MAE
+uses matched slab heights and ramp endpoints. Slope MAE uses matched ramps
+in degrees. A null error means there were no matching samples.
+
+For aligned reference and candidate PNGs, call
+`sdsl_eval.perceptual.render_ssim(reference, candidate)`. The optional
+`sdsl-eval[images]` dependencies are included in the development workspace.
