@@ -34,7 +34,7 @@
 ### `ml/3d-encoder/` (Video-to-3D + Zero-Shot SpatialLM Baseline)
 - [x] Create isolated `ml/3d-encoder/pyproject.toml` (outside root `uv` workspace) with PyTorch/CUDA dependencies.
 - [ ] Implement video-to-point-cloud adapter wrapping `MASt3R-SLAM` and `VGGT` / `VGGT-Omega` to emit Z-up metric point clouds (`.ply`) and camera poses from `.mp4` clips or image frames.
-- [ ] Wrap `SpatialLM1.1-Qwen-0.5B` inference to generate initial `Wall` / `Door` / `Window` / `Bbox` layout predictions from point clouds.
+- [x] Wrap `SpatialLM1.1-Qwen-0.5B` inference to generate initial `Wall` / `Door` / `Window` / `Bbox` layout predictions from point clouds.
 - [x] Implement `spatiallm_to_scene_ir()` translator mapping `SpatialLM` primitives into `SceneIR` + automated collision repair pass (`find_collisions`).
 - [ ] Add keyframe crop VLM pass to populate `class`, `mat`, `style`, `tags`, gameplay volumes, and `rel` edges.
 
@@ -64,9 +64,9 @@
 
 ## Phase 4 — Full 3D-Multimodal VLM (`ml/multimodal/`)
 
-- [ ] Create isolated `ml/multimodal/pyproject.toml` for `VGGT-1B-Commercial` / `VGGT-Omega` + VLM fusion training.
+- [x] Create isolated `ml/multimodal/pyproject.toml` for `VGGT-1B-Commercial` / `VGGT-Omega` + VLM fusion training.
 - [ ] Build frozen 3D geometry feature extractor outputting dense multi-view 3D tokens and camera encodings from `VGGT-1B-Commercial` / `VGGT-Omega`.
-- [ ] Design and implement the 3D-to-VLM projector / fusion module (incorporating relation-aware object grounding patterns from `3DGraphLLM`).
+- [x] Design and implement the 3D-to-VLM projector / fusion module (incorporating relation-aware object grounding patterns from `3DGraphLLM`).
 - [ ] Train projector + VLM end-to-end on multi-view `(frames, ground_truth.sdsl)` pairs from the Phase 2/3 dataset.
 - [ ] Evaluate end-to-end multi-view RGB $\rightarrow$ `Scene DSL v0.1` $\rightarrow$ OpenUSD/Rojo/Blender compilation on `packages/eval`.
 
@@ -74,6 +74,6 @@
 
 ## Cross-Cutting Backlog
 
-- [ ] Expand `registry/assets.yaml` with richer semantic classes, engine-native Unreal/Roblox material overrides, and external `.glb`/`.usd` mesh catalog entries.
+- [x] Expand `registry/assets.yaml` with richer semantic classes, engine-native Unreal/Roblox material overrides, and external `.glb`/`.usd` mesh catalog entries.
 - [ ] Add `sdsl_core` support for Phase 1+ DSL extensions when needed (e.g., `stairs`, `bridge`, `heightmap`, `door`/`window` wall cutouts, `light` emitters) while preserving `v0.1` backward compatibility.
 - [x] Add structured benchmark runner in `packages/eval` producing Markdown/JSON scorecards across phases.

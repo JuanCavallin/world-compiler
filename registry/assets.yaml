@@ -4,7 +4,17 @@ classes:
   vending_machine: {color: "#E34255", roughness: 0.27, emission: 0.12, mesh: null}
   dumpster: {color: "#148B80", roughness: 0.48, mesh: null}
   crate: {color: "#C78749", roughness: 0.69, mesh: null}
+  # Optional mesh URIs refer to separately supplied assets under the project asset root.
+  barrel: {color: "#597786", roughness: 0.37, roblox_material: Metal, mesh: "props/barrel.glb"}
+  pallet: {color: "#B89162", roughness: 0.82, roblox_material: WoodPlanks, mesh: "props/pallet.usd"}
+  platform: {color: "#818693", roughness: 0.56, roblox_material: DiamondPlate}
+  door: {color: "#87593F", roughness: 0.54, roblox_material: Wood}
+  window: {color: "#9BC8DA", roughness: 0.11, roblox_material: Glass}
+  chair: {color: "#48625B", roughness: 0.62}
+  table: {color: "#BA8955", roughness: 0.58, roblox_material: Wood}
 materials:
+  grid: {color: "#A0A0A0", roughness: 0.5, roblox_material: SmoothPlastic, unreal_material: "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"}
+  steel: {color: "#8892A4", roughness: 0.24, roblox_material: Metal}
   wet_concrete: {color: "#526483", roughness: 0.39}
   wet_asphalt: {color: "#27334A", roughness: 0.23}
   concrete: {color: "#929EAD", roughness: 0.74}
@@ -16,3 +26,4 @@ kinds:
   ramp: {color: "#B8C1CE"}
   trigger: {color: "#F5B64F"}
   spawn: {color: "#41E4CA", emission: 0.4}
+

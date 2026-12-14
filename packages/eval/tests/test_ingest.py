@@ -82,3 +82,25 @@ def test_blend(tmp_path):
     scene = ingest_blender(path, tmp_path / "refs")
     assert scene.objects[0].size == (2, 2, 2)
     assert len(list((tmp_path / "refs").glob("*.png"))) == 6
+
+
+def test_catalog_overrides(tmp_path):
+    from pxr import UsdShade
+    from sdsl_compilers.registry import appearance
+    from sdsl_ingest.synthetic import generate
+
+    scene = generate(0)
+    barrel = scene.objects[0].model_copy(update={"class_name": "barrel"})
+    assert appearance(barrel).mesh.endswith(".glb")
+    platform = scene.objects[1].model_copy(update={"mat": "grid"})
+    scene = scene.model_copy(update={"objects": (barrel, platform)})
+    model = compile_scene(scene, "rojo", tmp_path / "course.model.json")
+    parts = {part["Name"]: part["Properties"] for part in json.loads(model.read_text())["Children"]}
+    assert parts[barrel.id]["Material"] == "Metal"
+    stage = Usd.Stage.Open(str(compile_scene(scene, "openusd", tmp_path / "course.usda")))
+    prim = stage.GetPrimAtPath("/World/Geometry/" + platform.id)
+    material = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()[0]
+    assert (
+        material.GetPrim().GetAttribute("unrealMaterial").Get()
+        == appearance(platform).unreal_material
+    )

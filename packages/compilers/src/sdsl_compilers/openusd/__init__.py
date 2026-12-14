@@ -23,6 +23,10 @@ def _material(stage, path, color, look):
     if look.emission:
         shader.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set(color * look.emission)
     material.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
+    if look.unreal_material:
+        material.GetPrim().CreateAttribute("unrealMaterial", Sdf.ValueTypeNames.String).Set(
+            look.unreal_material
+        )
     return material
 
 
@@ -56,7 +60,7 @@ def compile_scene(scene: SceneIR, path: Path) -> Path:
         look = appearance(entity)
         color = Gf.Vec3f(*map(_linear, look.color))
         cube.CreateDisplayColorAttr([color])
-        key = (look.color, look.roughness, look.emission)
+        key = (look.color, look.roughness, look.emission, look.unreal_material)
         if key not in materials:
             materials[key] = _material(stage, "/World/Looks/" + entity.id, color, look)
         UsdShade.MaterialBindingAPI.Apply(prim).Bind(materials[key])

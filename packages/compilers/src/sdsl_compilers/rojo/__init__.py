@@ -36,7 +36,7 @@ def _part(entity: SceneEntity) -> dict:
         "Size": to_roblox(box.size),
         "CFrame": frame,
         "Color": look.color,
-        "Material": "Neon" if look.emission else "SmoothPlastic",
+        "Material": look.roblox_material or ("Neon" if look.emission else "SmoothPlastic"),
         "Attributes": {key: {"String": val} for key, val in semantics(entity).items()},
         "Tags": entity.tags,
     }

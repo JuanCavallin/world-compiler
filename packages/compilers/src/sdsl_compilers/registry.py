@@ -14,6 +14,8 @@ class Appearance:
     roughness: float
     emission: float = 0.0
     mesh: str | None = None
+    roblox_material: str | None = None
+    unreal_material: str | None = None
 
 
 @cache
