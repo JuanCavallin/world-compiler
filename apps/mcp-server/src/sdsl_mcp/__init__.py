@@ -39,11 +39,17 @@ def validate_dsl(dsl_text: str) -> dict[str, Any]:
 
 
 @mcp.tool()
-def compile_dsl(dsl_text: str, target: Literal["blender", "openusd", "rojo"]) -> dict[str, Any]:
-    """Compile a collision-free scene to a standalone .py, .usda or .model.json file."""
+def compile_dsl(
+    dsl_text: str, target: Literal["blender", "openusd", "rojo"], prompt: str | None = None
+) -> dict[str, Any]:
+    """Compile a collision-free scene to a standalone .py, .usda or .model.json file. With SDSL_TRAJECTORY_LOG set, pass prompt to log a verified pair."""
     scene = parse_dsl(dsl_text)
     path = compile_scene(scene, target, _folder(scene) / (scene.scene + SUFFIX[target]))
     _remember(scene)
+    if prompt and (log := os.environ.get("SDSL_TRAJECTORY_LOG")):
+        from sdsl_eval.oracle import log_session
+
+        log_session(Path(log), prompt, dsl_text)
     return {"scene_id": scene.scene, "target": target, "path": str(path)}
 
 

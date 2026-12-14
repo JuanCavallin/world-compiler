@@ -32,6 +32,10 @@ def _parser() -> argparse.ArgumentParser:
         if command in {"verify", "render"}:
             sub.add_argument("-o", "--output", type=Path, help="Output directory")
         if command == "verify":
+            sub.add_argument(
+                "--trajectory", type=Path, help="Append verified prompt and DSL to JSONL"
+            )
+            sub.add_argument("--prompt", help="Authoring request for --trajectory")
             sub.add_argument("--artifact", type=Path, help="Check an existing .usda or .model.json")
         if command == "render":
             sub.add_argument("--pos", nargs=3, type=float)
@@ -100,7 +104,16 @@ def _run(args: argparse.Namespace) -> dict:
         return {"path": str(compile_scene(scene, args.target, path).resolve())}
     output = args.output or Path("artifacts") / scene.scene
     if args.command == "verify":
-        return _verify(scene, args.artifact, output)
+        if bool(args.trajectory) != bool(args.prompt):
+            raise ValueError("Supply both --trajectory and --prompt")
+        if args.trajectory and args.trajectory.suffix != ".jsonl":
+            raise ValueError("Use a .jsonl trajectory file")
+        report = _verify(scene, args.artifact, output)
+        if report["valid"] and args.trajectory:
+            from sdsl_eval.oracle import log_session
+
+            log_session(args.trajectory, args.prompt, source)
+        return report
     check_scene(scene)
     if args.pos and args.look_at:
         paths = [blender.render_view(scene, output, args.pos, args.look_at, args.mode)]

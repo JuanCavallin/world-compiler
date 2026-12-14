@@ -761,6 +761,7 @@ dependencies = [
     { name = "mcp" },
     { name = "sdsl-compilers" },
     { name = "sdsl-core" },
+    { name = "sdsl-eval" },
 ]
 
 [package.metadata]
@@ -768,6 +769,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.12,<2" },
     { name = "sdsl-compilers", editable = "packages/compilers" },
     { name = "sdsl-core", editable = "packages/dsl-core" },
+    { name = "sdsl-eval", editable = "packages/eval" },
 ]
 
 [[package]]

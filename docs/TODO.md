@@ -52,12 +52,12 @@
 
 ## Phase 3 — Open-Weight DSL-Native LLM (`ml/dsl-llm/`)
 
-- [ ] Create isolated `ml/dsl-llm/pyproject.toml` for open-weight LLM/VLM training (SFT, DPO, GRPO).
-- [ ] Implement trajectory logger for Phase 0 MCP/CLI authoring sessions (only saving trajectories passing `validate_dsl` + `sdsl verify`).
-- [ ] Combine logged trajectories with Phase 1/2 synthetic & reverse-exported scenes into an SFT corpus.
-- [ ] Build Error-Chain DPO generator that injects controlled syntax, out-of-bounds, SAT penetration, floating-object, and dangling-`rel` errors into valid DSL scenes to produce `(chosen, rejected)` pairs.
+- [x] Create isolated `ml/dsl-llm/pyproject.toml` for open-weight LLM/VLM training (SFT, DPO, GRPO).
+- [x] Implement trajectory logger for Phase 0 MCP/CLI authoring sessions (only saving trajectories passing `validate_dsl` + `sdsl verify`).
+- [x] Combine logged trajectories with Phase 1/2 synthetic & reverse-exported scenes into an SFT corpus.
+- [x] Build Error-Chain DPO generator that injects controlled syntax, out-of-bounds, SAT penetration, floating-object, and dangling-`rel` errors into valid DSL scenes to produce `(chosen, rejected)` pairs.
 - [ ] Run SFT + Error-Chain DPO on an open-weight backbone (e.g., Qwen2.5-VL 7B–14B).
-- [ ] Implement GRPO / RLVR reward server calling `parse_dsl`, `find_collisions`, `compile_scene`, and `evaluate_scene` for verifiable layout + relation rewards.
+- [x] Implement GRPO / RLVR reward server calling `parse_dsl`, `find_collisions`, `compile_scene`, and `evaluate_scene` for verifiable layout + relation rewards.
 - [ ] Benchmark open-weight model against Phase 0 frontier-LLM baselines on authoring and iterative repair tasks.
 
 ---

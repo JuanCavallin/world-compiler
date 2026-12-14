@@ -27,9 +27,12 @@ console use `runpy.run_path` to load the module by absolute path.
 
 ```python
 import runpy
+
 bridge = runpy.run_path("C:/Projects/world-compiler/plugins/unreal-editor/sdsl_bridge.py")
 actor = bridge["open_stage"]("C:/Levels/sample.usda")
-draft = bridge["export_level"]("C:/Levels/edit.usda", "C:/Projects/world-compiler/.venv/Scripts/sdsl.exe", selected=True)
+draft = bridge["export_level"](
+    "C:/Levels/edit.usda", "C:/Projects/world-compiler/.venv/Scripts/sdsl.exe", selected=True
+)
 ```
 
 Select native level actors for export. Omit `selected=True` to export the
