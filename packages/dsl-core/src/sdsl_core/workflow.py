@@ -5,13 +5,13 @@ from .models import SECTIONS, SceneIR
 from .parser import parse_dsl
 
 
-def validate_dsl(text: str) -> dict:
+def inspect_dsl(text: str) -> tuple[SceneIR | None, dict]:
     try:
         scene = parse_dsl(text)
     except ValueError as exc:
-        return {"valid": False, "errors": [str(exc)], "collisions": []}
+        return None, {"valid": False, "errors": [str(exc)], "collisions": []}
     hits = find_collisions(scene)
-    return {
+    return scene, {
         "valid": not hits,
         "scene_id": scene.scene,
         "entity_count": len(scene.entities),
@@ -20,6 +20,10 @@ def validate_dsl(text: str) -> dict:
             {"a": hit.a, "b": hit.b, "depth_m": hit.depth, "message": str(hit)} for hit in hits
         ],
     }
+
+
+def validate_dsl(text: str) -> dict:
+    return inspect_dsl(text)[1]
 
 
 def check_scene(scene: SceneIR) -> None:

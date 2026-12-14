@@ -75,8 +75,15 @@ def _render(scene, output_dir, names, mode, *args):
             *args,
         ]
         try:
+            # The server's stdin is the MCP protocol pipe. The renderer must
+            # never wait on it or consume the next request.
             result = subprocess.run(
-                command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300, check=False
+                command,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=300,
+                check=False,
             )
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError("Blender timed out after 300 seconds") from exc
