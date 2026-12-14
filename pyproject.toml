@@ -1,8 +1,9 @@
 [tool.uv.workspace]
-members = ["packages/dsl-core", "packages/compilers", "packages/eval", "apps/cli", "apps/mcp-server"]
+members = ["packages/ingest", "packages/dsl-core", "packages/compilers", "packages/eval", "apps/cli", "apps/mcp-server"]
 exclude = ["ml/*"]
 
 [tool.uv.sources]
+sdsl-ingest = { workspace = true }
 sdsl-core = { workspace = true }
 sdsl-compilers = { workspace = true }
 sdsl-eval = { workspace = true }

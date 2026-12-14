@@ -14,6 +14,10 @@ from sdsl_eval import evaluate_scene
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sdsl")
     commands = parser.add_subparsers(dest="command", required=True)
+    ingest = commands.add_parser("ingest", help="Fit a USD, Blender or Roblox level to Scene DSL")
+    ingest.add_argument("source", type=Path)
+    ingest.add_argument("-o", "--output", type=Path, required=True)
+    ingest.add_argument("--references", type=Path, help="Render the original Blender scene")
     for command, help_text in (
         ("validate", "Check syntax, references, bounds and physical collisions"),
         ("compile", "Write a .usda, .model.json, .rbxmx or Blender .py file"),
@@ -65,6 +69,28 @@ def _verify(scene: SceneIR, artifact: Path | None, output: Path) -> dict:
 
 
 def _run(args: argparse.Namespace) -> dict:
+    if args.command == "ingest":
+        from sdsl_core import dump_dsl
+        from sdsl_ingest import ingest_blender, ingest_rojo, ingest_usd
+
+        suffix = args.source.suffix.lower()
+        if args.output.suffix != ".sdsl" or args.source.resolve() == args.output.resolve():
+            raise ValueError("Choose a separate .sdsl output file")
+        if args.references and suffix != ".blend":
+            raise ValueError("--references requires a .blend file")
+        if suffix == ".blend":
+            scene = ingest_blender(args.source, args.references)
+        elif suffix in (".usd", ".usda", ".usdc"):
+            scene = ingest_usd(args.source)
+        elif suffix in (".json", ".rbxmx"):
+            scene = ingest_rojo(args.source)
+        else:
+            raise ValueError("Unsupported level format")
+        draft = dump_dsl(scene)
+        report = validate_dsl(draft)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(draft, encoding="utf8")
+        return dict(report, path=str(args.output.resolve()))
     source = args.source.read_text(encoding="utf-8-sig")
     if args.command == "validate":
         return validate_dsl(source)

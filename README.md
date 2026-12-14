@@ -81,3 +81,25 @@ uv build --all-packages
 
 - [docs/PLAN.md](docs/PLAN.md) — Full architecture roadmap across Phases 0–4.
 - [docs/TODO.md](docs/TODO.md) — Actionable milestone checklist and backlog.
+
+## Importing existing levels
+
+```powershell
+uv run sdsl ingest level.usdc -o artifacts/level.sdsl
+uv run sdsl ingest arena.rbxmx -o artifacts/arena.sdsl
+uv run sdsl ingest room.blend --references artifacts/views -o artifacts/room.sdsl
+uv run sdsl verify artifacts/room.sdsl
+```
+
+Use trusted local levels. The Blender reader launches a background process with
+automatic Python execution disabled. It samples evaluated mesh vertices and
+records the active material name, base color and roughness. The optional six
+reference views use the source lighting. Textures and shader graphs are not baked.
+
+SDSL stages and models use their embedded metadata. For other files the importer
+fits boxes to meshes or reads part transforms, translates the level into positive
+coordinates and infers structural primitives. Expect approximations for rotated
+squares, arbitrary pitch or roll, non-box parts and offset slabs. Roblox tags
+are normalized to identifiers. The XML reader handles string attributes up to
+the first unsupported attribute type. Check the generated draft before use.
+Collisions produce a nonzero exit status and leave the draft available for edits.

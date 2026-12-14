@@ -18,11 +18,11 @@
 ## Phase 1 — Ingestion, Editor Bridges & Video-to-3D Front-End
 
 ### `packages/ingest/` (Engine Level Exporters)
-- [ ] Scaffold `packages/ingest/pyproject.toml` and add it to the Tier 1 `uv` workspace.
-- [ ] Build OpenUSD stage importer (`ingest_usd`) to convert arbitrary `.usda`/`.usdc` levels into `SceneIR` via OBB fitting and structural heuristics (`flat`, `wall`, `ramp`, `box`).
-- [ ] Build Blender scene exporter (`ingest_blender`) to extract world-space OBBs, material colors/roughness, and canonical reference renders from `.blend` scenes.
-- [ ] Build Roblox/Rojo importer (`ingest_rojo`) to convert arbitrary `.model.json` / `.rbxmx` hierarchies (parts, `SpawnLocation`, attributes, tags) into `SceneIR`.
-- [ ] Add round-trip & ingestion unit tests in `packages/eval/tests/test_ingest.py`.
+- [x] Scaffold `packages/ingest/pyproject.toml` and add it to the Tier 1 `uv` workspace.
+- [x] Build OpenUSD stage importer (`ingest_usd`) to convert arbitrary `.usda`/`.usdc` levels into `SceneIR` via OBB fitting and structural heuristics (`flat`, `wall`, `ramp`, `box`).
+- [x] Build Blender scene exporter (`ingest_blender`) to extract world-space OBBs, material colors/roughness, and canonical reference renders from `.blend` scenes.
+- [x] Build Roblox/Rojo importer (`ingest_rojo`) to convert arbitrary `.model.json` / `.rbxmx` hierarchies (parts, `SpawnLocation`, attributes, tags) into `SceneIR`.
+- [x] Add round-trip & ingestion unit tests in `packages/eval/tests/test_ingest.py`.
 
 ### `packages/eval/` (Perceptual Verification)
 - [ ] Add optional image-space perceptual comparison (SSIM / LPIPS render diff) between reference level captures and recompiled Blender canonical renders.

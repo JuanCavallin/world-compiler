@@ -2,7 +2,7 @@
 name = "sdsl-cli"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
-dependencies = ["sdsl-core","sdsl-compilers","sdsl-eval"]
+dependencies = ["sdsl-core","sdsl-compilers","sdsl-eval","sdsl-ingest"]
 
 [project.scripts]
 sdsl = "sdsl_cli:main"
