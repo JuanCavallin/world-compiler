@@ -1,6 +1,6 @@
 """Immutable, engine-independent Scene DSL v0.1 model. Lengths are metres, angles degrees."""
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 from math import cos, radians, sin
 from typing import Annotated, Literal, Self
 

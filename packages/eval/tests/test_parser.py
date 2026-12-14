@@ -1,8 +1,7 @@
 from pathlib import Path
 
 import pytest
-
-from sdsl_core import SceneIR, dump_dsl, parse_dsl
+from sdsl_core import DSLError, SceneIR, dump_dsl, parse_dsl
 
 ALLEY = (Path(__file__).parents[3] / "examples/cyberpunk_alley_01.sdsl").read_text()
 SMALL = """scene: two
@@ -71,7 +70,7 @@ def test_yaml_and_call_escaping():
     ],
 )
 def test_invalid_scene(old, new, message):
-    with pytest.raises(ValueError, match=message):
+    with pytest.raises(DSLError, match=message):
         parse_dsl(SMALL.replace(old, new))
 
 
@@ -92,5 +91,5 @@ def test_invalid_scene(old, new, message):
     ],
 )
 def test_invalid_alley_or_yaml(bad):
-    with pytest.raises(ValueError):
+    with pytest.raises(DSLError):
         parse_dsl(bad)

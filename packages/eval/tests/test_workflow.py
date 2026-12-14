@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from sdsl_core import dump_dsl, parse_dsl
 from sdsl_core.workflow import check_scene, select_zone, validate_dsl
 

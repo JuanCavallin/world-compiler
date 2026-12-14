@@ -93,6 +93,27 @@ def obb_iou(a: OBB, b: OBB) -> float:
     return intersection / (v1 + v2 - intersection)
 
 
+def _semantic_differences(pred: SceneIR, gt: SceneIR) -> list[str]:
+    """Surface changes that can leave even an exact oriented IoU unchanged."""
+    changes = [
+        key for key in ("scene", "lighting", "bounds") if getattr(pred, key) != getattr(gt, key)
+    ]
+    items = {item.id: item for item in pred.entities}
+    for expected in gt.entities:
+        item = items.get(expected.id)
+        if item is None:
+            continue  # Missing IDs already have zero IoU.
+        if item.kind != expected.kind:
+            changes.append(f"{item.id}.kind")
+            continue
+        for key in ("class_name", "collision", "event", "mat", "state", "style", "tags", "zone"):
+            if getattr(item, key, None) != getattr(expected, key, None):
+                changes.append(f"{item.id}.{key}")
+        if hasattr(item, "yaw") and abs(math.remainder(item.yaw - expected.yaw, 360)) > 1e-6:
+            changes.append(f"{item.id}.yaw")
+    return changes
+
+
 def evaluate_scene(pred: SceneIR, gt: SceneIR) -> dict:
     """Mean IoU over the union of IDs and Jaccard score over directed relations.
 
@@ -112,4 +133,5 @@ def evaluate_scene(pred: SceneIR, gt: SceneIR) -> dict:
         "iou_by_id": scores,
         "collision_count": len(find_collisions(pred)),
         "relation_accuracy": len(found & wanted) / len(edges) if edges else 1.0,
+        "semantic_differences": _semantic_differences(pred, gt),
     }

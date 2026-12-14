@@ -5,7 +5,6 @@ from functools import cache
 from pathlib import Path
 
 import yaml
-
 from sdsl_core.models import SceneEntity
 
 

@@ -25,13 +25,17 @@ _GRAMMAR = r"""
 """
 
 
+class DSLError(ValueError):
+    """A syntax or schema error in the user's text."""
+
+
 @v_args(inline=True)
 class _Arguments(Transformer):
     def start(self, kind, *pairs):
         values = {"kind": str(kind)}
         for key, value in pairs:
             if key in values:
-                raise ValueError(f"duplicate or reserved argument '{key}'")
+                raise DSLError(f"duplicate or reserved argument '{key}'")
             values[key] = value
         return values
 
@@ -68,9 +72,9 @@ class _Loader(yaml.SafeLoader):
 
     def compose_node(self, parent, index):
         if self.check_event(yaml.AliasEvent):
-            raise ValueError("YAML aliases are not supported")
+            raise DSLError("YAML aliases are not supported")
         if getattr(self.peek_event(), "tag", None) is not None:
-            raise ValueError("explicit YAML tags are not supported")
+            raise DSLError("explicit YAML tags are not supported")
         return super().compose_node(parent, index)
 
     def construct_mapping(self, node, deep=False):
@@ -79,9 +83,9 @@ class _Loader(yaml.SafeLoader):
             key = self.construct_object(key_node, deep=True)
             line = key_node.start_mark.line + 1
             if not isinstance(key, str):
-                raise ValueError(f"line {line}: expected a string key")
+                raise DSLError(f"line {line}: expected a string key")
             if key in result:
-                raise ValueError(f"line {line}: duplicate key '{key}'")
+                raise DSLError(f"line {line}: duplicate key '{key}'")
             result[key] = self.construct_object(val_node, deep=True)
         return result
 
@@ -100,24 +104,24 @@ def parse_dsl(text: str) -> SceneIR:
     try:
         data = yaml.load(text, Loader=_Loader)
     except (yaml.YAMLError, RecursionError, OverflowError) as exc:
-        raise ValueError(f"invalid YAML: {exc}") from exc
+        raise DSLError(f"invalid YAML: {exc}") from exc
     if not isinstance(data, dict):
-        raise ValueError("expected scene and bounds in a YAML mapping")
+        raise DSLError("expected scene and bounds in a YAML mapping")
 
     lines = {}
     for section in SECTIONS:
         if section not in data:
             continue
         if not isinstance(data[section], list):
-            raise ValueError(f"{section}: expected a list of primitive calls")
+            raise DSLError(f"{section}: expected a list of primitive calls")
         for index, call in enumerate(data[section]):
             if not isinstance(call, _Source):
-                raise ValueError(f"{section}[{index}]: expected a primitive call")
+                raise DSLError(f"{section}[{index}]: expected a primitive call")
             lines[section, index] = call.line
             try:
                 data[section][index] = _CALL.parse(call)
             except (UnexpectedInput, ValueError) as exc:
-                raise ValueError(f"line {call.line} in {section}: {exc}") from exc
+                raise DSLError(f"line {call.line} in {section}: {exc}") from exc
     try:
         return SceneIR.model_validate(data)
     except ValidationError as exc:
@@ -127,7 +131,7 @@ def parse_dsl(text: str) -> SceneIR:
             line = lines.get(loc[:2])
             field = ".".join(map(str, loc)) or "scene"
             messages.append((f"line {line} " if line else "") + f"{field}: {error['msg']}")
-        raise ValueError("\n".join(messages)) from exc
+        raise DSLError("\n".join(messages)) from exc
 
 
 def _literal(value: Any) -> str:

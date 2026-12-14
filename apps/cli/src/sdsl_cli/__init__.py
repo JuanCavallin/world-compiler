@@ -57,6 +57,7 @@ def _verify(scene: SceneIR, artifact: Path | None, output: Path) -> dict:
             min(scores["iou_by_id"].values(), default=1) >= 0.99
             and scores["collision_count"] == 0
             and scores["relation_accuracy"] == 1
+            and not scores["semantic_differences"]
         )
         report["openusd" if path.suffix == ".usda" else "rojo"] = scores
         report["valid"] &= scores["valid"]

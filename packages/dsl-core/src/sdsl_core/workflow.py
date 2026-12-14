@@ -2,13 +2,13 @@
 
 from .geometry import find_collisions
 from .models import SECTIONS, SceneIR
-from .parser import parse_dsl
+from .parser import DSLError, parse_dsl
 
 
 def inspect_dsl(text: str) -> tuple[SceneIR | None, dict]:
     try:
         scene = parse_dsl(text)
-    except ValueError as exc:
+    except DSLError as exc:
         return None, {"valid": False, "errors": [str(exc)], "collisions": []}
     hits = find_collisions(scene)
     return scene, {

@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from sdsl_cli import main
 
 SAMPLE = Path(__file__).parents[3] / "examples/cyberpunk_alley_01.sdsl"
@@ -44,3 +43,23 @@ def test_verify_round_trip_and_detect_edits(tmp_path, capsys):
     report = json.loads(capsys.readouterr().out)
     assert report["rojo"]["iou_by_id"]["alley_ambush"] < 0.99
     assert not report["valid"]
+
+
+def test_verify_catches_semantic_edits_with_perfect_iou(tmp_path, capsys):
+    path = tmp_path / "alley.model.json"
+    assert main(["compile", str(SAMPLE), "-t", "rojo", "-o", str(path)]) == 0
+    capsys.readouterr()
+    model = json.loads(path.read_text())
+    parts = {p["Name"]: p["Properties"] for p in model["Children"]}
+    parts["alley_ambush"]["Attributes"]["event"]["String"] = "other_event"
+    parts["dumpster_01"]["CanCollide"] = False
+    parts["player_start"]["CFrame"][3:] = [-1, 0, 0, 0, 1, 0, 0, 0, -1]
+    path.write_text(json.dumps(model))
+    assert main(["verify", str(SAMPLE), "--artifact", str(path)]) == 1
+    scores = json.loads(capsys.readouterr().out)["rojo"]
+    assert scores["iou_3d"] == pytest.approx(1)
+    assert set(scores["semantic_differences"]) == {
+        "alley_ambush.event",
+        "dumpster_01.collision",
+        "player_start.yaw",
+    }
