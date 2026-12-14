@@ -67,3 +67,8 @@ as the `--offset`. Zero assumes aligned origins. Review the selected crops and
 proposals before use. The largest projected area can be occluded. Only class,
 material, style, tags, relations and optional gameplay annotations are accepted.
 The final command verifies both engine targets. No model-generated code is run.
+
+To turn aligned door and window annotations into holes, pass `--cut-openings`
+to `sdsl_ingest.spatial`. This consumes the marker objects and emits v0.1
+wall segments around each opening. The first segment keeps the original
+wall ID. The converter rejects intersecting spans and openings outside the wall.

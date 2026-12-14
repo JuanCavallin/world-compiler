@@ -130,6 +130,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--python", type=Path)
+    parser.add_argument(
+        "--cut-openings",
+        action="store_true",
+        help="Replace door and window markers with holes in the parent wall",
+    )
     parser.add_argument("--repository", type=Path, default=Path("refs/SpatialLM"))
     args = parser.parse_args()
     if args.source.suffix.lower() == ".ply":
@@ -140,6 +145,10 @@ def main():
         scene, origin = spatiallm_to_scene_ir(
             args.source.read_text(encoding="utf8"), args.source.stem, with_origin=True
         )
+    if args.cut_openings:
+        from sdsl_core.openings import cut_openings
+
+        scene = cut_openings(scene)
     verify_prediction(scene)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf8") as stream:

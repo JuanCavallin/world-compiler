@@ -46,3 +46,18 @@ def test_semantics():
     assert updated.gameplay[-1].event == "collect"
     with pytest.raises(ValueError):
         apply_predictions(scene, {"prop_0": {"pos": [1, 2, 3]}})
+
+
+def test_cut_openings():
+    from sdsl_core.geometry import obb
+    from sdsl_core.openings import cut_openings
+
+    source = """wall_0=Wall(0,0,0,10,0,0,4,0.2)
+door_0=Door(wall_0,2,0,1,1,2)
+window_0=Window(wall_0,6,0,2,2,1)"""
+    scene = cut_openings(spatiallm_to_scene_ir(source))
+    assert len(scene.architecture) == 6 and not scene.objects
+    assert sum(obb(w).size[0] * w.height for w in scene.architecture) == pytest.approx(36)
+    verify_prediction(scene)
+    with pytest.raises(ValueError, match="overlaps"):
+        cut_openings(spatiallm_to_scene_ir(source.replace("6,0,2", "2,0,2")))
