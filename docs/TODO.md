@@ -32,10 +32,10 @@
 - [ ] Create `plugins/unreal-editor/`: Unreal Editor Python USD Stage bridge script to import `sdsl` `.usda` stages and export edited Unreal sublevels back to `packages/ingest/`.
 
 ### `ml/3d-encoder/` (Video-to-3D + Zero-Shot SpatialLM Baseline)
-- [ ] Create isolated `ml/3d-encoder/pyproject.toml` (outside root `uv` workspace) with PyTorch/CUDA dependencies.
+- [x] Create isolated `ml/3d-encoder/pyproject.toml` (outside root `uv` workspace) with PyTorch/CUDA dependencies.
 - [ ] Implement video-to-point-cloud adapter wrapping `MASt3R-SLAM` and `VGGT` / `VGGT-Omega` to emit Z-up metric point clouds (`.ply`) and camera poses from `.mp4` clips or image frames.
 - [ ] Wrap `SpatialLM1.1-Qwen-0.5B` inference to generate initial `Wall` / `Door` / `Window` / `Bbox` layout predictions from point clouds.
-- [ ] Implement `spatiallm_to_scene_ir()` translator mapping `SpatialLM` primitives into `SceneIR` + automated collision repair pass (`find_collisions`).
+- [x] Implement `spatiallm_to_scene_ir()` translator mapping `SpatialLM` primitives into `SceneIR` + automated collision repair pass (`find_collisions`).
 - [ ] Add keyframe crop VLM pass to populate `class`, `mat`, `style`, `tags`, gameplay volumes, and `rel` edges.
 
 ---
