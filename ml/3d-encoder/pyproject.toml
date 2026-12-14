@@ -2,7 +2,7 @@
 name = "sdsl-geometry"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
-dependencies = ["torch>=2.4","torchvision","numpy>=1.26","pillow","opencv-python-headless","einops","huggingface-hub","safetensors"]
+dependencies = ["scipy","plyfile","torch>=2.4","torchvision","numpy>=1.26","pillow","opencv-python-headless","einops","huggingface-hub","safetensors","transformers>=4.51,<5"]
 
 [tool.uv]
 package = false

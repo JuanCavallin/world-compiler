@@ -46,7 +46,7 @@ def _repair(scene):
     raise ValueError("Unresolved collisions")
 
 
-def spatiallm_to_scene_ir(text, name="spatial"):
+def spatiallm_to_scene_ir(text, name="spatial", *, with_origin=False):
     records = []
     walls = {}
     openings = []
@@ -82,18 +82,25 @@ def spatiallm_to_scene_ir(text, name="spatial"):
         x, y, z, width, height = map(float, fields[1:])
         box = OBB((x, y, z), (width, wall.size[1], height), wall.yaw)
         records.append((key, box, {"class": kind, "collision": False, "rel": f"inside:{parent}"}))
-    return _repair(assemble(name, records))
+    scene, origin = assemble(name, records, with_origin=True)
+    repaired = _repair(scene)
+    return (repaired, origin) if with_origin else repaired
 
 
 def predict_layout(
-    cloud, python, repository, checkpoint="manycore-research/SpatialLM1.1-Qwen-0.5B"
+    cloud,
+    python,
+    repository,
+    checkpoint="manycore-research/SpatialLM1.1-Qwen-0.5B",
+    *,
+    with_origin=False,
 ):
     """Run the upstream CUDA environment as a separate process."""
     with TemporaryDirectory() as folder:
         layout = Path(folder) / "layout.txt"
         subprocess.run(
             [
-                str(Path(python).resolve()),
+                str(Path(python).absolute()),
                 "inference.py",
                 "--point_cloud",
                 str(Path(cloud).resolve(strict=True)),
@@ -108,7 +115,9 @@ def predict_layout(
             check=True,
             timeout=1800,
         )
-        return spatiallm_to_scene_ir(layout.read_text(encoding="utf8"), Path(cloud).stem)
+        return spatiallm_to_scene_ir(
+            layout.read_text(encoding="utf8"), Path(cloud).stem, with_origin=with_origin
+        )
 
 
 def main():
@@ -126,13 +135,16 @@ def main():
     if args.source.suffix.lower() == ".ply":
         if not args.python:
             parser.error("Supply --python for the SpatialLM environment")
-        scene = predict_layout(args.source, args.python, args.repository)
+        scene, origin = predict_layout(args.source, args.python, args.repository, with_origin=True)
     else:
-        scene = spatiallm_to_scene_ir(args.source.read_text(encoding="utf8"), args.source.stem)
+        scene, origin = spatiallm_to_scene_ir(
+            args.source.read_text(encoding="utf8"), args.source.stem, with_origin=True
+        )
     verify_prediction(scene)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf8") as stream:
         stream.write(dump_dsl(scene))
+    print("Crop alignment: --offset", *origin)
 
 
 if __name__ == "__main__":

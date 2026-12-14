@@ -28,3 +28,21 @@ def test_calibrate():
     assert np.linalg.det(rotation) == pytest.approx(1)
     with pytest.raises(ValueError):
         module["calibration"]([0, 0, 0], 1)
+
+
+def test_semantics():
+    from sdsl_core.geometry import OBB
+    from sdsl_ingest.enrich import apply_predictions, project
+    from sdsl_ingest.synthetic import generate
+
+    corners = OBB((0, 0, 2), (1, 1, 1)).corners()
+    camera = np.eye(3, 4)
+    intrinsic = np.array([[30, 0, 50], [0, 30, 50], [0, 0, 1]])
+    assert project(corners, camera, intrinsic, 100, 100) == (40, 40, 60, 60)
+    scene = generate(1)
+    updated = apply_predictions(
+        scene, {"prop_0": {"tags": ["rare"], "gameplay": {"kind": "trigger", "event": "collect"}}}
+    )
+    assert updated.gameplay[-1].event == "collect"
+    with pytest.raises(ValueError):
+        apply_predictions(scene, {"prop_0": {"pos": [1, 2, 3]}})

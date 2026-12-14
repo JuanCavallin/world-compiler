@@ -98,6 +98,10 @@ def reconstruct(args):
         height=images.shape[-2],
         width=images.shape[-1],
     )
+    from PIL import Image
+
+    for i, frame in enumerate(rgb):
+        Image.fromarray(frame.astype(np.uint8)).save(args.output / f"frame_{i}.png")
     if args.tokens:
         torch.save(
             {"patches": tokens[-1][:, :, start:].cpu(), "pose": pose.cpu()},

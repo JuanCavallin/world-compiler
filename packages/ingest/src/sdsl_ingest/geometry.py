@@ -38,7 +38,7 @@ def fit(points):
     return OBB(tuple((low + high) / 2 @ axes), tuple(np.maximum(high - low, 0.01)), yaw, pitch)
 
 
-def assemble(name, records):
+def assemble(name, records, *, with_origin=False):
     if not records:
         raise ValueError("No supported geometry found")
     corners = np.asarray([point for _, box, _ in records for point in box.corners()])
@@ -91,4 +91,5 @@ def assemble(name, records):
         attrs["kind"] = kind
         entity = recover_entity(key, attrs, center, (length, width, height), axes)
         data.setdefault(SECTIONS[kind], []).append(entity)
-    return SceneIR.model_validate(data)
+    scene = SceneIR.model_validate(data)
+    return (scene, tuple(origin)) if with_origin else scene
