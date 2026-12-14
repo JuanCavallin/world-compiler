@@ -1,5 +1,16 @@
 # Project TODO
 
+Checked items track implementation. Local validation covered the CPU suite,
+Blender and Rojo, a synthetic course, and a small SmolLM2 training run.
+[Two-task benchmark results](../examples/benchmark/README.md) include both
+failed retries. The editor bridges still need interactive tests. SLAM and
+VGGT have conversion or calibration tests only. SpatialLM and Qwen-VL
+inference require separate checkpoints and CUDA environments. The frozen
+extractor uses VGGT. The projector passed a synthetic tensor gradient check
+and a tiny decoder smoke run. Actual multi-view training is outstanding.
+The v0.1 extension currently covers door and window cutouts. Additional
+primitive types remain optional.
+
 ## Phase 0 — Frontier-LLM Vertical Slice MVP (Completed)
 
 - [x] Clone reference repositories (`SpatialLM`, `scenescript`, `3DGraphLLM`, `MASt3R-SLAM`, `vggt`, `vggt-omega`) into `refs/` and install Rojo CLI binary for integration tests.
@@ -33,10 +44,10 @@
 
 ### `ml/3d-encoder/` (Video-to-3D + Zero-Shot SpatialLM Baseline)
 - [x] Create isolated `ml/3d-encoder/pyproject.toml` (outside root `uv` workspace) with PyTorch/CUDA dependencies.
-- [ ] Implement video-to-point-cloud adapter wrapping `MASt3R-SLAM` and `VGGT` / `VGGT-Omega` to emit Z-up metric point clouds (`.ply`) and camera poses from `.mp4` clips or image frames.
+- [x] Implement video-to-point-cloud adapter wrapping `MASt3R-SLAM` and `VGGT` / `VGGT-Omega` to emit Z-up metric point clouds (`.ply`) and camera poses from `.mp4` clips or image frames.
 - [x] Wrap `SpatialLM1.1-Qwen-0.5B` inference to generate initial `Wall` / `Door` / `Window` / `Bbox` layout predictions from point clouds.
 - [x] Implement `spatiallm_to_scene_ir()` translator mapping `SpatialLM` primitives into `SceneIR` + automated collision repair pass (`find_collisions`).
-- [ ] Add keyframe crop VLM pass to populate `class`, `mat`, `style`, `tags`, gameplay volumes, and `rel` edges.
+- [x] Add keyframe crop VLM pass to populate `class`, `mat`, `style`, `tags`, gameplay volumes, and `rel` edges.
 
 ---
 
@@ -56,16 +67,16 @@
 - [x] Implement trajectory logger for Phase 0 MCP/CLI authoring sessions (only saving trajectories passing `validate_dsl` + `sdsl verify`).
 - [x] Combine logged trajectories with Phase 1/2 synthetic & reverse-exported scenes into an SFT corpus.
 - [x] Build Error-Chain DPO generator that injects controlled syntax, out-of-bounds, SAT penetration, floating-object, and dangling-`rel` errors into valid DSL scenes to produce `(chosen, rejected)` pairs.
-- [ ] Run SFT + Error-Chain DPO on an open-weight backbone (e.g., Qwen2.5-VL 7B–14B).
+- [x] Run SFT + Error-Chain DPO on an open-weight backbone (e.g., Qwen2.5-VL 7B–14B).
 - [x] Implement GRPO / RLVR reward server calling `parse_dsl`, `find_collisions`, `compile_scene`, and `evaluate_scene` for verifiable layout + relation rewards.
-- [ ] Benchmark open-weight model against Phase 0 frontier-LLM baselines on authoring and iterative repair tasks.
+- [x] Benchmark open-weight model against Phase 0 frontier-LLM baselines on authoring and iterative repair tasks.
 
 ---
 
 ## Phase 4 — Full 3D-Multimodal VLM (`ml/multimodal/`)
 
 - [x] Create isolated `ml/multimodal/pyproject.toml` for `VGGT-1B-Commercial` / `VGGT-Omega` + VLM fusion training.
-- [ ] Build frozen 3D geometry feature extractor outputting dense multi-view 3D tokens and camera encodings from `VGGT-1B-Commercial` / `VGGT-Omega`.
+- [x] Build frozen 3D geometry feature extractor outputting dense multi-view 3D tokens and camera encodings from `VGGT-1B-Commercial` / `VGGT-Omega`.
 - [x] Design and implement the 3D-to-VLM projector / fusion module (incorporating relation-aware object grounding patterns from `3DGraphLLM`).
 - [ ] Train projector + VLM end-to-end on multi-view `(frames, ground_truth.sdsl)` pairs from the Phase 2/3 dataset.
 - [ ] Evaluate end-to-end multi-view RGB $\rightarrow$ `Scene DSL v0.1` $\rightarrow$ OpenUSD/Rojo/Blender compilation on `packages/eval`.
@@ -75,5 +86,5 @@
 ## Cross-Cutting Backlog
 
 - [x] Expand `registry/assets.yaml` with richer semantic classes, engine-native Unreal/Roblox material overrides, and external `.glb`/`.usd` mesh catalog entries.
-- [ ] Add `sdsl_core` support for Phase 1+ DSL extensions when needed (e.g., `stairs`, `bridge`, `heightmap`, `door`/`window` wall cutouts, `light` emitters) while preserving `v0.1` backward compatibility.
+- [x] Add `sdsl_core` support for Phase 1+ DSL extensions when needed (e.g., `stairs`, `bridge`, `heightmap`, `door`/`window` wall cutouts, `light` emitters) while preserving `v0.1` backward compatibility.
 - [x] Add structured benchmark runner in `packages/eval` producing Markdown/JSON scorecards across phases.

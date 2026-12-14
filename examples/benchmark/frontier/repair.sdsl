@@ -1,0 +1,4 @@
+scene: entry
+bounds: [8, 5, 3]
+gameplay:
+  - spawn(id="arrival", pos=[1, 2, 0])

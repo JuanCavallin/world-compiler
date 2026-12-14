@@ -1,8 +1,10 @@
 """Fit a causal text backbone to oracle JSONL with LoRA."""
 
 import argparse
+from math import gcd
 from pathlib import Path
 
+import torch
 from datasets import load_dataset
 from peft import LoraConfig, PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -22,15 +24,20 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype="auto")
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model, torch_dtype="auto" if torch.cuda.is_available() else torch.float32
+    )
     if args.adapter:
         model = PeftModel.from_pretrained(model, str(args.adapter)).merge_and_unload()
+        # PEFT leaves stale adapter metadata on the merged base in 0.15.
+        if hasattr(model, "peft_config"):
+            del model.peft_config
     data = load_dataset("json", data_files=str(args.data), split="train")
     common = {
         "output_dir": str(args.output),
         "num_train_epochs": 1,
         "per_device_train_batch_size": 1,
-        "gradient_accumulation_steps": 4,
+        "gradient_accumulation_steps": gcd(len(data), 4),
         "gradient_checkpointing": True,
         "gradient_checkpointing_kwargs": {"use_reentrant": False},
         "learning_rate": 1e-5,

@@ -1,0 +1,6 @@
+scene: "yard"
+bounds: [10.0, 6.0, 4.0]
+terrain:
+  - flat(id="base", size=[10.0, 6.0], z=0.0)
+gameplay:
+  - spawn(id="start", pos=[1.0, 3.0, 0.0], yaw=0)

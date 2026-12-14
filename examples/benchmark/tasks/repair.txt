@@ -1,0 +1,5 @@
+Return only the fixed Scene DSL. Move the spawn to x=1, keeping all other values.
+scene: entry
+bounds: [8,5,3]
+gameplay:
+  - spawn(id="arrival", pos=[-1,2,0])
