@@ -34,6 +34,15 @@ def test_quantize_and_quoted_values():
     assert parse_dsl(dump_dsl(scene)) == scene
 
 
+def test_yaml_and_call_escaping():
+    text = SMALL.replace(
+        "objects:", 'lighting: {mood: "夜🌃", sun_dir: [0.00000000005, 0, 1]}\nobjects:'
+    )
+    scene = parse_dsl(text.replace("crate", r"sign\u003a shop \u0023 4"))
+    assert scene.objects[0].class_name == "sign: shop # 4"
+    assert parse_dsl(dump_dsl(scene)) == scene
+
+
 @pytest.mark.parametrize(
     ("old", "new", "message"),
     [

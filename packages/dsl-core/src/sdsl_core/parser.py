@@ -140,10 +140,15 @@ def _literal(value: Any) -> str:
 def dump_dsl(scene: SceneIR) -> str:
     """Emit canonical v0.1 text, preserving declaration order and omitting default fields."""
     lines = [f"scene: {_literal(scene.scene)}", f"bounds: {_literal(scene.bounds)}"]
-    lighting = scene.lighting.model_dump(exclude_defaults=True)
+    lighting = scene.lighting.model_dump(mode="json", exclude_defaults=True)
     if lighting:
-        lines.append("lighting:")
-        lines.extend(f"  {k}: {_literal(v)}" for k, v in lighting.items())
+        # YAML requires a decimal point in an exponent and a single escape for
+        # non-BMP characters, unlike the JSON literals used inside calls.
+        lines.extend(
+            yaml.safe_dump(
+                {"lighting": lighting}, default_flow_style=None, sort_keys=False, width=1024
+            ).splitlines()
+        )
     for section in SECTIONS:
         items = getattr(scene, section)
         if not items:
