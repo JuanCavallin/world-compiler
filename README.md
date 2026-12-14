@@ -1,0 +1,78 @@
+# Game-Native 3D Scene DSL & Multi-Engine Compiler Stack
+
+Phase 0 deterministic compiler stack for authoring, validating, visually inspecting, and round-trip compiling 3D game scenes from a compact Scene DSL (`v0.1`) into Unreal Engine (OpenUSD `.usda`), Roblox Studio (Rojo `.model.json` / `.rbxmx`), and headless Blender (`bpy` renders with Set-of-Mark overlays).
+
+## Coordinate Standard
+
+- **Scene DSL / IR**: Right-handed, **Z-up**, **metres**, coordinates quantized to `0.01 m`.
+- **OpenUSD (`openusd`)**: Z-up, **centimetres** (`× 100`), `UsdPreviewSurface` materials, `UsdPhysics.CollisionAPI`.
+- **Rojo (`rojo`)**: **Y-up**, **studs** (`1 stud = 0.28 m`, Y/Z swapped in world & local basis).
+- **Blender (`blender`)**: Z-up, **metres** (`1:1`), standalone `bpy` script for headless canonical & probe rendering.
+
+## Workspace Layout
+
+- `packages/dsl-core` (`sdsl_core`): Pydantic v2 `SceneIR`, YAML + Lark parser (`parse_dsl`, `dump_dsl`, `DSLError`), 15-axis 3D OBB SAT collision oracle (`find_collisions`), and zone query helpers (`inspect_dsl`, `validate_dsl`, `select_zone`).
+- `packages/compilers` (`sdsl_compilers`): Deterministic backends for `openusd`, `rojo`, and `blender`, shared material/class fallback catalog loader (`registry.py`), and transform reconstruction (`read_scene`).
+- `packages/eval` (`sdsl_eval`): Exact 3D oriented bounding-box IoU (`obb_iou`), scene evaluation (`evaluate_scene`), and unit/integration test suite.
+- `apps/cli` (`sdsl_cli` / `sdsl`): Local CLI for `validate`, `compile`, `verify`, and `render`.
+- `apps/mcp-server` (`sdsl_mcp`): Stdio MCP server exposing `validate_dsl`, `compile_dsl`, `render_canonical_views`, `render_view`, and `get_zone_dsl`.
+- `registry/assets.yaml`: Fallback colors, roughness, emission, and optional mesh hints for semantic classes, materials, styles, and entity kinds.
+- `examples/`: `cyberpunk_alley_01.sdsl` (verified layout) and `cyberpunk_alley_01.draft.sdsl` (initial draft with a 3.45 cm wall/dumpster overlap caught by the collision oracle).
+
+## Usage
+
+Install workspace packages with `uv`:
+
+```bash
+uv sync --all-packages
+```
+
+### CLI (`sdsl`)
+
+```bash
+# Validate syntax, bounds, relations, and 3D OBB collisions
+uv run sdsl validate examples/cyberpunk_alley_01.sdsl
+
+# Compile to OpenUSD (.usda), Rojo (.model.json or .rbxmx), or Blender (.py)
+uv run sdsl compile examples/cyberpunk_alley_01.sdsl -t openusd -o artifacts/alley.usda
+uv run sdsl compile examples/cyberpunk_alley_01.sdsl -t rojo -o artifacts/alley.model.json
+
+# Verify round-trip geometry (IoU >= 0.99), collisions, relations, and semantics
+uv run sdsl verify examples/cyberpunk_alley_01.sdsl -o artifacts/verified
+
+# Render six canonical SoM views or an on-demand camera probe (requires Blender)
+uv run sdsl render examples/cyberpunk_alley_01.sdsl -o artifacts/views
+uv run sdsl render examples/cyberpunk_alley_01.sdsl -o artifacts/views --pos 1 6 2 --look-at 5 1 1 --mode som
+```
+
+### MCP Server (`sdsl-mcp`)
+
+Run the stdio server:
+
+```bash
+uv run sdsl-mcp
+```
+
+Exposed tools:
+1. `validate_dsl(dsl_text)` — schema, bounds, relation, and symbolic OBB penetration checks.
+2. `compile_dsl(dsl_text, target)` — compiles a collision-free scene to `blender`, `openusd`, or `rojo`.
+3. `render_canonical_views(dsl_text, overlay_ids=True)` — renders `top`, `front`, `side`, `corner_1`, `corner_2`, and `corner_3` PNGs.
+4. `render_view(dsl_text, pos, look_at, mode="rgb")` — camera probe supporting `rgb`, `som`, `depth`, and `wireframe`.
+5. `get_zone_dsl(scene_id, zone_id)` — returns a bounded zone subtree, section, or `"*"` with transitive `rel` targets.
+
+## Testing & Packaging
+
+```bash
+# Run full suite (83 tests, including Blender headless, Rojo CLI, OpenUSD, and MCP stdio)
+uv run pytest
+
+# Run fast suite without Blender
+uv run pytest -m "not blender"
+
+# Lint and format check
+uv run ruff check .
+uv run ruff format --check .
+
+# Build all workspace distributions
+uv build --all-packages
+```
