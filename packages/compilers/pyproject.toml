@@ -11,5 +11,4 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/sdsl_compilers"]
 
-[tool.hatch.build.targets.wheel.force-include]
-"../../registry/assets.yaml" = "sdsl_compilers/assets.yaml"
+[tool.hatch.build.hooks.custom]
