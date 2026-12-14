@@ -86,6 +86,9 @@ def test_invalid_scene(old, new, message):
         ALLEY.replace("[-0.4, 0.2, -0.9]", "[0,0,0]"),
         "scene: a\nbounds: &loop [*loop,1,1]",
         "scene: a\nbounds: !!python/tuple [4,4,4]",
+        "scene: !!bool abc\nbounds: [4,4,4]",
+        "scene: !!timestamp wrong\nbounds: [4,4,4]",
+        "scene: a\nbounds: !!set [4,4,4]",
     ],
 )
 def test_invalid_alley_or_yaml(bad):

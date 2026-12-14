@@ -69,6 +69,8 @@ class _Loader(yaml.SafeLoader):
     def compose_node(self, parent, index):
         if self.check_event(yaml.AliasEvent):
             raise ValueError("YAML aliases are not supported")
+        if getattr(self.peek_event(), "tag", None) is not None:
+            raise ValueError("explicit YAML tags are not supported")
         return super().compose_node(parent, index)
 
     def construct_mapping(self, node, deep=False):
