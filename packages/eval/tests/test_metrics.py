@@ -1,7 +1,6 @@
 import math
 
 import pytest
-
 from sdsl_core import parse_dsl
 from sdsl_core.geometry import OBB
 from sdsl_eval import evaluate_scene, obb_iou
