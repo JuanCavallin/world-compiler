@@ -1,0 +1,18 @@
+# Colors are 8-bit sRGB. Optional mesh URIs are catalog hints for future asset import.
+default: {color: "#9BAAB8", roughness: 0.60}
+classes:
+  vending_machine: {color: "#E34255", roughness: 0.27, emission: 0.12, mesh: null}
+  dumpster: {color: "#148B80", roughness: 0.48, mesh: null}
+  crate: {color: "#C78749", roughness: 0.69, mesh: null}
+materials:
+  wet_concrete: {color: "#526483", roughness: 0.39}
+  wet_asphalt: {color: "#27334A", roughness: 0.23}
+  concrete: {color: "#929EAD", roughness: 0.74}
+styles:
+  rusted_red_emissive: {color: "#FC3B55", roughness: 0.35, emission: 0.45}
+kinds:
+  flat: {color: "#455063"}
+  wall: {color: "#8393A8"}
+  ramp: {color: "#B8C1CE"}
+  trigger: {color: "#F5B64F"}
+  spawn: {color: "#41E4CA", emission: 0.4}

@@ -1,0 +1,22 @@
+[tool.uv.workspace]
+members = ["packages/dsl-core", "packages/compilers", "packages/eval", "apps/cli", "apps/mcp-server"]
+exclude = ["ml/*"]
+
+[tool.uv.sources]
+sdsl-core = { workspace = true }
+sdsl-compilers = { workspace = true }
+sdsl-eval = { workspace = true }
+sdsl-cli = { workspace = true }
+sdsl-mcp = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11", "sdsl-cli", "sdsl-mcp", "pillow>=11"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/eval/tests"]
+markers = ["blender: runs the Blender executable", "rojo: runs the Rojo executable"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["refs", "artifacts"]

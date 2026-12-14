@@ -1,0 +1,15 @@
+[project]
+name = "sdsl-mcp"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = ["sdsl-core","sdsl-compilers","mcp>=1.12,<2"]
+
+[project.scripts]
+sdsl-mcp = "sdsl_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sdsl_mcp"]
