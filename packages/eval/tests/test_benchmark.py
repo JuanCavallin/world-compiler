@@ -40,3 +40,12 @@ def test_ssim(tmp_path):
     Image.new("RGB", (20, 21)).save(b)
     with pytest.raises(ValueError):
         render_ssim(a, b)
+
+
+def test_verified_artifacts(tmp_path):
+    folder = tmp_path / "reference"
+    folder.mkdir()
+    (folder / "level.sdsl").write_text(SOURCE)
+    benchmark(folder, folder, tmp_path, export=True)
+    for suffix in (".usda", ".model.json", ".py"):
+        assert (tmp_path / "compiled" / ("level" + suffix)).is_file()

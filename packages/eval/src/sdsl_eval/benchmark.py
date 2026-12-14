@@ -28,7 +28,7 @@ def verify_prediction(scene):
                 raise ValueError(f"{target} round-trip failed")
 
 
-def benchmark(reference, predictions, output):
+def benchmark(reference, predictions, output, export=False):
     results = {}
     for path in sorted(reference.rglob("*.sdsl")):
         key = path.relative_to(reference).as_posix()
@@ -37,6 +37,10 @@ def benchmark(reference, predictions, output):
         try:
             pred = parse_dsl((predictions / key).read_text(encoding="utf-8-sig"))
             verify_prediction(pred)
+            if export:
+                destination = output / "compiled" / key
+                for target, suffix in SUFFIX.items():
+                    compile_scene(pred, target, destination.with_suffix(suffix))
         except (OSError, ValueError, RuntimeError) as exc:
             results[key] = {"valid": False, "error": str(exc)}
             continue
@@ -64,6 +68,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("reference", "predictions", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--export",
+        action="store_true",
+        help="Preserve verified OpenUSD, Rojo and Blender candidates under output/compiled",
+    )
     scores = benchmark(**vars(parser.parse_args()))
     return int(any(not score["valid"] for score in scores.values()))
 
