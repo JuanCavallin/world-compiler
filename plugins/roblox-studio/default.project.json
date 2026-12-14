@@ -1,0 +1,4 @@
+{
+  "name": "SceneSync",
+  "tree": { "$path": "SceneSync.server.lua" }
+}

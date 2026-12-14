@@ -28,8 +28,8 @@
 - [x] Add optional image-space perceptual comparison (SSIM render diff) between reference level captures and recompiled Blender canonical renders.
 
 ### `plugins/` (Non-Python Engine Bridges)
-- [ ] Create `plugins/roblox-studio/`: Rojo `default.project.json` templates and a Luau Studio plugin for live export/import sync with `sdsl`.
-- [ ] Create `plugins/unreal-editor/`: Unreal Editor Python USD Stage bridge script to import `sdsl` `.usda` stages and export edited Unreal sublevels back to `packages/ingest/`.
+- [x] Create `plugins/roblox-studio/`: Rojo `default.project.json` templates and a Luau Studio plugin for live export/import sync with `sdsl`.
+- [x] Create `plugins/unreal-editor/`: Unreal Editor Python USD Stage bridge script to import `sdsl` `.usda` stages and export edited Unreal sublevels back to `packages/ingest/`.
 
 ### `ml/3d-encoder/` (Video-to-3D + Zero-Shot SpatialLM Baseline)
 - [x] Create isolated `ml/3d-encoder/pyproject.toml` (outside root `uv` workspace) with PyTorch/CUDA dependencies.
