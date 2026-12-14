@@ -43,7 +43,15 @@ def assemble(name, records):
         raise ValueError("No supported geometry found")
     corners = np.asarray([point for _, box, _ in records for point in box.corners()])
     origin = corners.min(0)
-    origin[:2] -= 0.02 if any(box.pitch or box.yaw % 90 for _, box, _ in records) else 0
+    # Keep floor slabs anchored to (0, 0). Add a snapping allowance only
+    # where a rotated object's footprint actually touches a lower boundary.
+    for axis in range(2):
+        if any(
+            (box.pitch or box.yaw % 90)
+            and box.center[axis] - box.extents[axis] < origin[axis] + 0.01
+            for _, box, _ in records
+        ):
+            origin[axis] -= 0.02
     data = {"scene": identifier(name), "bounds": tuple(corners.max(0) - origin + 0.05)}
     used = set()
     for label, box, metadata in records:

@@ -104,3 +104,18 @@ def test_catalog_overrides(tmp_path):
         material.GetPrim().GetAttribute("unrealMaterial").Get()
         == appearance(platform).unreal_material
     )
+
+
+def test_rotated_object_does_not_displace_floor():
+    from sdsl_core.geometry import OBB
+    from sdsl_ingest.geometry import assemble
+
+    scene = assemble(
+        "room",
+        [
+            ("floor", OBB((5, 5, -0.05), (10, 10, 0.1)), {}),
+            ("prop", OBB((2, 3, 1), (1, 2, 2), 25), {}),
+        ],
+    )
+    assert scene.terrain[0].kind == "flat"
+    assert scene.objects[0].pos == (2, 3, 0.1)

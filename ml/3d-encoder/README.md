@@ -26,3 +26,24 @@ collisions. It verifies both exchange formats before writing a draft.
 
 CPU tests cover calibration, translation and collision repair. GPU inference
 and the optional checkpoint downloads require separate integration testing.
+
+## Specialist experiment
+
+Run `uv run python -m sdsl_ingest.sharegpt data/courses data/sharegpt`
+in the root workspace. It creates four synchronized quarter turns per synthetic
+XYZ shard. Split the original scenes before augmentation to avoid leakage.
+Only full-floor flat slabs can rotate without changing the DSL representation.
+
+Run the following with the upstream SpatialLM Python environment, with PEFT
+installed for LoRA. The custom loop consumes canonical DSL labels directly
+because the stock training transform expects SpatialLM layout syntax.
+
+```powershell
+python ml/3d-encoder/specialist.py data/sharegpt/sharegpt.jsonl checkpoints/course --mode lora
+python ml/3d-encoder/specialist.py data/reconstruction/point_cloud.ply artifacts/candidate.sdsl --mode predict --adapter checkpoints/course
+uv run sdsl verify artifacts/candidate.sdsl
+```
+
+Use `--mode full` for a full fine-tune and `--model` for a full checkpoint.
+Predictions are untrusted until verification succeeds. The upstream CUDA
+training and inference loops have not been exercised locally.

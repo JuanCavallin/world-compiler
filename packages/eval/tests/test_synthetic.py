@@ -24,3 +24,16 @@ def test_failure_leaves_no_shard(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="failed"):
         export(1, tmp_path, 50)
     assert not list(tmp_path.iterdir())
+
+
+def test_augmentation():
+    from sdsl_ingest.sharegpt import quarter_turn
+
+    scene = generate(1)
+    points = sample(scene, 64, 1)
+    original = scene
+    for _ in range(4):
+        scene, points = quarter_turn(scene, points)
+        assert not find_collisions(scene)
+    assert scene == original
+    np.testing.assert_allclose(points, sample(scene, 64, 1), atol=1e-12)
