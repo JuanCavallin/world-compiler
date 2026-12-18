@@ -19,6 +19,9 @@ materials:
   wet_asphalt: {color: "#27334A", roughness: 0.23}
   concrete: {color: "#929EAD", roughness: 0.74}
 styles:
+  warm_glow: {color: "#FFD195", roughness: 0.35, emission: 4.0, roblox_material: Neon}
+  neutral_glow: {color: "#FFFDF9", roughness: 0.35, emission: 4.0, roblox_material: Neon}
+  cool_glow: {color: "#AEDBFF", roughness: 0.35, emission: 4.0, roblox_material: Neon}
   rusted_red_emissive: {color: "#FC3B55", roughness: 0.35, emission: 0.45}
 kinds:
   flat: {color: "#455063"}

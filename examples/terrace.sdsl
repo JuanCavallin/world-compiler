@@ -1,0 +1,11 @@
+scene: terrace
+bounds: [12, 8, 5]
+terrain:
+  - flat(id="floor", size=[12,8])
+objects:
+  - stairs(id="steps", pos=[1,3,0], step=[1,2,0.5], steps=4, zone="west")
+  - bridge(id="span", p0=[4.5,3,2], p1=[8.5,3,2], width=2, thick=0.2, mat="steel")
+  - heightmap(id="hill", pos=[9,2.5,0], cell=[1,1], heights=[[2,2,1],[2,2,0]])
+  - light(id="lamp", pos=[6.5,3,4], size=[2,0.15,0.12], style="warm_glow", rel="above:span")
+gameplay:
+  - spawn(id="arrival", pos=[1,3,0.5])

@@ -7,6 +7,7 @@ import yaml
 from lark import Lark, Transformer, UnexpectedInput, v_args
 from pydantic import ValidationError
 
+from ._structures import expand_object
 from .models import SECTIONS, SceneIR
 
 _GRAMMAR = r"""
@@ -114,14 +115,18 @@ def parse_dsl(text: str) -> SceneIR:
             continue
         if not isinstance(data[section], list):
             raise DSLError(f"{section}: expected a list of primitive calls")
+        items = []
         for index, call in enumerate(data[section]):
             if not isinstance(call, _Source):
                 raise DSLError(f"{section}[{index}]: expected a primitive call")
-            lines[section, index] = call.line
             try:
-                data[section][index] = _CALL.parse(call)
+                parsed = _CALL.parse(call)
+                for item in expand_object(parsed) if section == "objects" else (parsed,):
+                    lines[section, len(items)] = call.line
+                    items.append(item)
             except (UnexpectedInput, ValueError) as exc:
                 raise DSLError(f"line {call.line} in {section}: {exc}") from exc
+        data[section] = items
     try:
         return SceneIR.model_validate(data)
     except ValidationError as exc:
