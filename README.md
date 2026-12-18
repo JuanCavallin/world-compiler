@@ -125,3 +125,5 @@ Each contains ground truth, 32,768 metric XYZ samples weighted by surface area,
 six RGB views, six marked views and six normalized depth PNGs. The generator
 samples full solid surfaces including occluded faces and omits gameplay markers.
 It leaves existing shards untouched.
+
+For terrain and lighting examples, see [stairs, bridges, heightmaps and emissive lights](docs/STRUCTURES.md).
